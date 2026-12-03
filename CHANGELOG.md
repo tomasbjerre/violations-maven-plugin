@@ -1,3 +1,25 @@
+## 3.5.0 (2026-12-03)
+
+### Features
+
+-  add skip property (violations.skip) ([baab4](https://github.com/tomasbjerre/violations-maven-plugin/commit/baab40a41bf2419) Claude)  
+
+### Bug Fixes
+
+-  add scm connection required by git-scm-maven-plugin ([8a94a](https://github.com/tomasbjerre/violations-maven-plugin/commit/8a94a788a6681b8) Claude)  
+
+### Dependency updates
+
+- update dependency se.bjurr.maven:bjurr-maven-plugin-parent to v1.3.0 ([70cf7](https://github.com/tomasbjerre/violations-maven-plugin/commit/70cf78986d46ee4) renovate[bot])  
+### Other changes
+
+**Merge pull request #27 from tomasbjerre/renovate/se.bjurr.maven-bjurr-maven-plugin-parent-1.x**
+
+* chore(deps): update dependency se.bjurr.maven:bjurr-maven-plugin-parent to v1.3.0 
+
+[a924a](https://github.com/tomasbjerre/violations-maven-plugin/commit/a924a870039917f) Tomas Bjerre *2026-12-03 12:45:11*
+
+
 ## 3.4.2 (2026-11-02)
 
 ### Bug Fixes
