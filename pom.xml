@@ -27,7 +27,7 @@
     <maven.compiler.target>17</maven.compiler.target>
     <maven.compiler.source>17</maven.compiler.source>
     <changelog>2.2.5</changelog>
-    <violations>2.7.4</violations>
+    <violations>2.7.5</violations>
   </properties>
 
   <dependencies>
