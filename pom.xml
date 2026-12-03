@@ -17,6 +17,7 @@
   <inceptionYear>2025</inceptionYear>
 
   <scm>
+    <connection>scm:git:git@github.com:tomasbjerre/violations-maven-plugin.git</connection>
     <developerConnection>scm:git:git@github.com:tomasbjerre/violations-maven-plugin.git</developerConnection>
     <tag>HEAD</tag>
     <url>https://github.com/tomasbjerre/violations-maven-plugin</url>
