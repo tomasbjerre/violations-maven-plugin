@@ -93,6 +93,21 @@ public class ViolationCommentsMojoTest {
         .hasMessageContaining("Too many violations found, max is 0 but found 7");
   }
 
+  @Test
+  public void testThatItCanBeSkipped() throws Exception {
+    ViolationCommentsMojo sut = new ViolationCommentsMojo();
+    sut.setMaxViolations(0);
+    setupViolationPatterns(sut);
+    sut.setSkip(true);
+
+    RecordingLog recordingLog = new RecordingLog();
+    sut.setLog(recordingLog);
+
+    sut.execute();
+
+    assertThat(recordingLog.getInfo().toString()).contains("Skipping violations");
+  }
+
   private void setupViolationPatterns(ViolationCommentsMojo sut) throws Exception {
     ViolationConfig vc1 = new ViolationConfig();
     vc1.setFolder(getTestResources());

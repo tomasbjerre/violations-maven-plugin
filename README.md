@@ -183,6 +183,8 @@ The plugin needs to run after any static code analysis tools, so put it after th
       </goals>
       <configuration>
        <!-- Optional config -->
+       <!-- Skip execution, can also be set with -Dviolations.skip -->
+       <skip>false</skip>
        <!-- 0 is disabled -->
        <maxReporterColumnWidth>0</maxReporterColumnWidth>
        <maxRuleColumnWidth>60</maxRuleColumnWidth>
