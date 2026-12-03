@@ -35,6 +35,13 @@ import se.bjurr.violations.lib.util.JsonMappers;
 @Mojo(name = "violations", defaultPhase = VALIDATE, threadSafe = true)
 public class ViolationCommentsMojo extends AbstractMojo {
 
+  @Parameter(property = "violations.skip", required = false, defaultValue = "false")
+  private boolean skip;
+
+  public void setSkip(final boolean skip) {
+    this.skip = skip;
+  }
+
   @Parameter(property = "printViolations", required = false, defaultValue = "true")
   private boolean printViolations;
 
@@ -124,6 +131,10 @@ public class ViolationCommentsMojo extends AbstractMojo {
 
   @Override
   public void execute() throws MojoExecutionException {
+    if (this.skip) {
+      this.getLog().info("Skipping violations");
+      return;
+    }
     try {
       this.doExecute();
     } catch (final Exception e) {
