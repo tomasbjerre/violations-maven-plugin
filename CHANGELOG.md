@@ -1,3 +1,14 @@
+## 3.5.1 (2026-12-08)
+
+### Bug Fixes
+
+-  skip violation config when folder does not exist (#28) (#32) ([bfadf](https://github.com/tomasbjerre/violations-maven-plugin/commit/bfadfb5a7ba5ad9) Tomas Bjerre)  
+
+### Dependency updates
+
+- update dependency se.bjurr.violations:violations-maven-plugin to v3.5.0 (#31) ([176db](https://github.com/tomasbjerre/violations-maven-plugin/commit/176db424c6e69e6) renovate[bot])  
+- update dependency se.bjurr.maven:bjurr-maven-plugin-parent to v1.4.0 (#30) ([a72d4](https://github.com/tomasbjerre/violations-maven-plugin/commit/a72d441e5bb2491) renovate[bot])  
+- update dependency se.bjurr.violations:violations-git-lib-transitives to v2.7.5 (#29) ([31d17](https://github.com/tomasbjerre/violations-maven-plugin/commit/31d1750d7d9d3a5) renovate[bot])  
 ## 3.5.0 (2026-12-03)
 
 ### Features
