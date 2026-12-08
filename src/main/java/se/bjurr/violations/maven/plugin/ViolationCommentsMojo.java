@@ -175,6 +175,19 @@ public class ViolationCommentsMojo extends AbstractMojo {
     final Set<Violation> allParsedViolations = new TreeSet<>();
     final Set<Violation> allParsedViolationsInDiff = new TreeSet<>();
     for (final ViolationConfig configuredViolation : this.violations) {
+      final String folder = configuredViolation.getFolder();
+      if (folder == null || !new File(folder).isDirectory()) {
+        this.getLog()
+            .info(
+                "Folder "
+                    + folder
+                    + " not found, skipping "
+                    + configuredViolation.getReporter()
+                    + " ("
+                    + configuredViolation.getParser()
+                    + ")");
+        continue;
+      }
       final Set<Violation> parsedViolations =
           violationsApi() //
               .withViolationsLogger(this.violationsLogger) //

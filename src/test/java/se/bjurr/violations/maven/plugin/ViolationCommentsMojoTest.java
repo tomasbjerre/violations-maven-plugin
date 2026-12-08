@@ -80,6 +80,28 @@ public class ViolationCommentsMojoTest {
   }
 
   @Test
+  public void testThatMissingFolderIsSkipped() throws Exception {
+    ViolationCommentsMojo sut = new ViolationCommentsMojo();
+    sut.setMaxViolations(0);
+
+    ViolationConfig vc = new ViolationConfig();
+    String missingFolder = new File(getTestResources(), "does-not-exist").getAbsolutePath();
+    vc.setFolder(missingFolder);
+    vc.setParser(Parser.FINDBUGS);
+    vc.setPattern(".*spotbugsXml\\.xml$");
+    vc.setReporter("Spotbugs");
+    sut.setViolations(Arrays.asList(vc));
+
+    RecordingLog recordingLog = new RecordingLog();
+    sut.setLog(recordingLog);
+
+    sut.execute();
+
+    assertThat(recordingLog.getInfo().toString())
+        .contains("Folder " + missingFolder + " not found, skipping Spotbugs (FINDBUGS)");
+  }
+
+  @Test
   public void testThatItFails() throws Exception {
     ViolationCommentsMojo sut = new ViolationCommentsMojo();
     sut.setMaxViolations(0);
